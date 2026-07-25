@@ -114,25 +114,7 @@ app.use((req, res, next) => {
 });
 
 
-// DEMO USER
 
-app.get("/demouser", async (req, res) => {
-    try {
-        let fakeUser = new User({
-            email: "student@gmail.com",
-            username: "delta-student",
-        });
-
-        let registeredUser = await User.register(
-            fakeUser,
-            "helloworld"
-        );
-
-        res.send(registeredUser);
-    } catch (err) {
-        res.send(err);
-    }
-});
 
 // ROUTES
 
