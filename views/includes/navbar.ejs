@@ -1,0 +1,103 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold" href="/listings">
+            <i class="fa-solid fa-earth-asia text-danger"></i>
+            <span class="ms-2">Nivaas</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- Left -->
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="/listings">
+                        Explore
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Center Search Bar -->
+            <form class="d-flex mx-auto" role="search">
+
+                <div
+                    class="d-flex align-items-center border rounded-pill px-3 py-2 shadow-sm"
+                    style="width:420px;"
+                >
+
+                    <span class="me-3 fw-semibold">
+                        Anywhere
+                    </span>
+
+                    <span class="text-muted me-3">
+                        Any week
+                    </span>
+
+                    <span class="text-muted me-3">
+                        Add guests
+                    </span>
+
+                    <button
+                        class="btn btn-danger rounded-circle"
+                        type="submit"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Right -->
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <% if(currUser){ %>
+
+                    <li class="nav-item me-2">
+                        <a class="nav-link fw-semibold" href="/listings/new">
+                            Airbnb your home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="/logout">
+                            Log Out
+                        </a>
+                    </li>
+
+                <% } else { %>
+
+                    <li class="nav-item me-2">
+                        <a class="nav-link fw-bold" href="/signup">
+                            Sign Up
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="/login">
+                            Log In
+                        </a>
+                    </li>
+
+                <% } %>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>

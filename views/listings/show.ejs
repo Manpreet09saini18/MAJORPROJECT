@@ -1,0 +1,324 @@
+<% layout("/layouts/boilerplate") %>
+
+
+
+<div class="container mt-5">
+
+    <!-- Listing Card -->
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card show-card">
+
+                <% let imageUrl = listing.image?.url || listing.image; %>
+
+
+                <img
+                    src="<%= imageUrl %>"
+                    class="show-img"
+                    alt="listing image"
+                    onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200';"
+                >
+
+                <div class="card-body p-4">
+
+                    <h2 class="fw-bold mb-3">
+                        <%= listing.title %>
+                    </h2>
+
+                    <% if (listing.owner) { %>
+
+                        <p class="mb-3">
+
+                            <strong>Owner:</strong>
+                            <%= listing.owner.username %>
+
+                            <br>
+
+                            <strong>Email:</strong>
+                            <%= listing.owner.email %>
+
+                        </p>
+
+                    <% } %>
+
+                    <p class="text-muted">
+                        <%= listing.description %>
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+
+                        <span class="price">
+                            ₹ <%= listing.price.toLocaleString("en-IN") %>
+                        </span>
+
+                        <span class="text-muted">
+                            📍 <%= listing.location %>, <%= listing.country %>
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <a href="/listings" class="btn btn-back">
+                            ← Back
+                        </a>
+
+                        <!-- Everyone can see buttons -->
+                        <div class="d-flex gap-3">
+
+                            <a
+                                href="/listings/<%= listing._id %>/edit"
+                                class="btn btn-edit"
+                            >
+                                ✏️ Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="/listings/<%= listing._id %>?_method=DELETE"
+                                class="m-0"
+                            >
+                                <button class="btn btn-delete">
+                                    🗑 Delete
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--  Reviews  -->
+
+    <div class="row justify-content-center mt-5 mb-5">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        ⭐ Leave a Review
+                    </h3>
+
+                    <% if (currUser) { %>
+
+                        <form
+                            action="/listings/<%= listing._id %>/reviews"
+                            method="POST"
+                            class="needs-validation"
+                            novalidate
+                        >
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold mb-2">
+                                           Rating
+                            </label>
+
+                            <fieldset class="starability-slot">
+
+                                     <legend>Rating</legend>
+
+                                     <input
+                                        type="radio"
+                                         id="no-rate"
+                                         class="input-no-rate"
+                                          name="review[rating]"
+                                          value="0"
+                                          checked
+                                          aria-label="No rating."
+                                    />
+
+                                    <input
+                                        type="radio"
+                                         id="rate1"
+                                         name="review[rating]"
+                                         value="1"
+                                    />
+                                   <label for="rate1" title="Terrible">1 star</label>
+
+                                  <input
+                                    type="radio"
+                                    id="rate2"
+                                    name="review[rating]"
+                                    value="2"
+                                 />
+                                <label for="rate2" title="Not good">2 stars</label>
+
+                                 <input
+                                    type="radio"
+                                    id="rate3"
+                                   name="review[rating]"
+                                   value="3"
+                                />
+                               <label for="rate3" title="Average">3 stars</label>
+                              <input
+                                   type="radio"
+                                   id="rate4"
+                                   name="review[rating]"
+                                 value="4"
+                                />
+
+        
+                               <label for="rate4" title="Very good">4 stars</label>
+
+                                <input
+                                   type="radio"
+                                   id="rate5"
+                                  name="review[rating]"
+                                   value="5"
+                                />
+                                 <label for="rate5" title="Amazing">5 stars</label>
+
+                            </fieldset>
+
+                    </div>
+                          
+
+                            <div class="mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Comment
+                                </label>
+
+                                <textarea
+                                    class="form-control"
+                                    rows="5"
+                                    name="review[comment]"
+                                    required
+                                ></textarea>
+
+                                <div class="invalid-feedback">
+                                    Please enter your review.
+                                </div>
+
+                            </div>
+
+                            <button class="btn btn-dark">
+                                Submit Review
+                            </button>
+
+                        </form>
+
+                    <% } else { %>
+
+                        <div class="alert alert-info">
+                            Please <a href="/login">Login</a> to leave a review.
+                        </div>
+
+                    <% } %>
+
+                    <hr>
+
+                    <h3 class="mb-4">
+                        All Reviews
+                    </h3>
+
+                    <% if (listing.reviews.length > 0) { %>
+
+
+                        <div class="row">
+
+                            <% listing.reviews.forEach(review => { %>
+
+                                <div class="col-md-6 mb-4">
+
+                                    <div class="card review-card shadow-sm h-100">
+
+                                        <div class="card-body">
+
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                                 <div class="starability-result" data-rating="<%= review.rating %>"></div>
+                                                  <!-- Everyone sees the delete button -->
+                                                <form
+                                                    method="POST"
+                                                    action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                                >
+                                                    <button class="btn btn-outline-danger btn-sm">
+                                                        Delete
+                                                    </button>
+                                                </form>
+
+                                            </div>
+
+                                            <!-- Review Author -->
+
+                                            <h6 class="fw-bold mb-2">
+                                                <i class="fa-solid fa-user me-2"></i>
+                                                <%= review.author ? review.author.username : "Anonymous" %>
+                                            </h6>
+
+                                            <p class="card-text">
+                                                <%= review.comment %>
+                                            </p>
+
+                                            <small class="text-muted">
+                                                <%= review.createdAt.toDateString() %>
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="alert alert-secondary">
+                            No reviews yet. Be the first to review!
+                        </div>
+
+                    <% } %>
+
+                </div>
+                <div class="col-md-4">
+                    <!-- Map Container -->
+                    <h3>Where you'will be</h3>
+                    <div id="map"></div>
+                </div>
+            
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--  MAP  -->
+
+<div class="row justify-content-center mt-5">
+    <div class="col-lg-8">
+        <h3 class="mb-3">Where you'll be</h3>
+
+        <div id="map"></div>
+    </div>
+</div>
+
+<script>
+    const mapToken = "<%= process.env.MAP_TOKEN %>";
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+    const listingTitle = "<%= listing.title %>";
+    const listingLocation = "<%= listing.location %>";
+</script>
+
+<script src="/js/map.js"></script>

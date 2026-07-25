@@ -1,0 +1,173 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-8 offset-2">
+
+        <h3>Edit Listing</h3>
+
+        <form
+            method="POST"
+            action="/listings/<%= listing._id %>?_method=PUT"
+            novalidate
+            class="needs-validation"
+            enctype="multipart/form-data"
+        >
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input
+                    id="title"
+                    name="listing[title]"
+                    value="<%= listing.title %>"
+                    type="text"
+                    class="form-control"
+                    required
+                >
+                <div class="invalid-feedback">
+                    Enter Valid Title!
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    class="form-control"
+                    rows="3"
+                    required
+                ><%= listing.description %></textarea>
+                <div class="invalid-feedback">
+                    Enter Valid Description!
+                </div>
+            </div>
+            <div class="mb-3">
+                Original Image: <br>
+                <img
+                    src="<%= originalImageURL %>"
+                    class="img-fluid rounded mb-3"
+                    style="height:250px;"
+                >
+            </div>
+
+           <div class="mb-3">
+               <label for="image" class="form-label">Upload New Image</label>
+               <input
+                     type="file"
+                    class="form-control"
+                    id="image"
+                   name="image"
+                     accept="image/*"
+                 >
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-md-4">
+                    <label for="price" class="form-label">Price</label>
+                    <input
+                        id="price"
+                        name="listing[price]"
+                        value="<%= listing.price %>"
+                        type="number"
+                        min="0"
+                        class="form-control"
+                        required
+                    >
+                    <div class="invalid-feedback">
+                        Enter Valid Price!
+                    </div>
+                </div>
+
+                <div class="mb-3 col-md-8">
+                    <label for="country" class="form-label">Country</label>
+                    <input
+                        id="country"
+                        name="listing[country]"
+                        value="<%= listing.country %>"
+                        type="text"
+                        class="form-control"
+                        required
+                    >
+                    <div class="invalid-feedback">
+                        Enter Valid Country Name!
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input
+                    id="location"
+                    name="listing[location]"
+                    value="<%= listing.location %>"
+                    type="text"
+                    class="form-control"
+                    required
+                >
+                <div class="invalid-feedback">
+                    Enter Valid Location!
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+
+                <select
+                    id="category"
+                    name="listing[category]"
+                    class="form-select"
+                    required
+                >
+                   <option value="Trending" <%= listing.category==="Trending" ? "selected" : "" %>>
+                      Trending
+                    </option>
+
+                    <option value="Rooms" <%= listing.category==="Rooms" ? "selected" : "" %>>
+                         Rooms
+                    </option>
+
+                   <option value="Mountain" <%= listing.category==="Mountain" ? "selected" : "" %>>
+                         Mountain
+                     </option>
+
+                        <option value="Lake" <%= listing.category==="Lake" ? "selected" : "" %>>
+                            Lake
+                       </option>
+
+                        <option value="Beach" <%= listing.category==="Beach" ? "selected" : "" %>>
+                             Beach
+                        </option>
+
+                        <option value="Forest" <%= listing.category==="Forest" ? "selected" : "" %>>
+                          Forest
+                        </option>
+
+                        <option value="City" <%= listing.category==="City" ? "selected" : "" %>>
+                              City
+                         </option>
+
+                        <option value="Snow" <%= listing.category==="Snow" ? "selected" : "" %>>
+                           Snow
+                       </option>
+
+                       <option value="Experiences" <%= listing.category==="Experiences" ? "selected" : "" %>>
+                          Experiences
+                        </option>
+
+                        <option value="Services" <%= listing.category==="Services" ? "selected" : "" %>>
+                           Services
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Please select a category.
+                    </div>
+
+            </div>
+
+            <button class="btn btn-dark">UPDATE</button>
+
+        </form>
+
+    </div>
+</div>
+

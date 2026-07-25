@@ -1,0 +1,128 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="signup-page">
+
+    <!-- Floating Icons -->
+    <i class="fa-solid fa-plane travel plane"></i>
+    <i class="fa-solid fa-location-dot travel location"></i>
+    <i class="fa-solid fa-suitcase-rolling travel bag"></i>
+
+    <div class="container-fluid">
+
+        <div class="row justify-content-center align-items-center">
+
+            <div class="col-lg-5 col-md-7 col-sm-10">
+
+                <div class="card signup-card">
+
+                    <!-- Header -->
+                    <div class="signup-header">
+
+                        <div class="title-row">
+                            <i class="fa-solid fa-earth-americas logo-icon"></i>
+
+                            <h2 class="signup-title">
+                                Welcome to Nivaas
+                            </h2>
+                        </div>
+
+                        <p class="signup-subtitle">
+                            Create your account and start your next adventure with
+                            <span>Nivaas</span>.
+                        </p>
+
+                    </div>
+
+                    <!-- Signup Form -->
+
+                    <form action="/signup" method="POST" novalidate>
+
+                        <!-- Username -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                <i class="fa-solid fa-user text-danger me-2"></i>
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required>
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                <i class="fa-solid fa-envelope text-danger me-2"></i>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                <i class="fa-solid fa-lock text-danger me-2"></i>
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                name="password"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required>
+
+                        </div>
+
+                        <!-- Button -->
+                        <button
+                            type="submit"
+                            class="btn signup-btn w-100">
+
+                            <i class="fa-solid fa-user-plus me-2"></i>
+                            Create Account
+
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <!-- Bottom Text -->
+
+                    <div class="text-center mt-3">
+
+                        Already have an account?
+
+                        <a href="/login" class="login-link">
+                            Log In
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

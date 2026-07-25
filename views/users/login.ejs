@@ -1,0 +1,113 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="login-page">
+
+    <!-- Floating Icons -->
+    <i class="fa-solid fa-plane travel plane"></i>
+    <i class="fa-solid fa-location-dot travel location"></i>
+    <i class="fa-solid fa-suitcase-rolling travel bag"></i>
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center">
+
+            <div class="col-lg-5 col-md-7 col-sm-10">
+
+                <div class="card login-card">
+
+                    <div class="login-header">
+
+                        <div class="title-row">
+                            <i class="fa-solid fa-earth-americas logo-icon"></i>
+
+                            <h2 class="login-title">
+                                Welcome Back
+                            </h2>
+                        </div>
+
+                        <p class="login-subtitle">
+                            Login to continue your travel journey with
+                            <span>Nivaas</span>.
+                        </p>
+
+                    </div>
+
+                    <form action="/login" method="POST">
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                <i class="fa-solid fa-user text-danger me-2"></i>
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="username"
+                                placeholder="Enter your username"
+                                required>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                <i class="fa-solid fa-lock text-danger me-2"></i>
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                name="password"
+                                placeholder="Enter your password"
+                                required>
+
+                        </div>
+
+                        <div class="text-end mb-3">
+
+                            <a href="#"
+                               class="forgot-link">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn login-btn w-100">
+
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+
+                            Log In
+
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center mt-4">
+
+                        Don't have an account?
+
+                        <a href="/signup"
+                           class="signup-link">
+
+                            Sign Up
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
