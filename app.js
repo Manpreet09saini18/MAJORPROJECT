@@ -33,9 +33,11 @@ const dbUrl = process.env.ATLASDB_URL;
 
 
 async function main() {
-    await mongoose.connect(dbUrl);
+    await mongoose.connect(dbUrl, {
+        serverSelectionTimeoutMS: 30000,
+        family: 4,
+    });
 }
-
 main()
     .then(() => {
         console.log("Connected to DB");
